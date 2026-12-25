@@ -1,0 +1,43 @@
+-- S3 UI System v1.0.0
+-- Painel principal do S3
+
+local S3_VERSION = "1.0.0"
+local panelCreated = false
+
+function onGameStart()
+    if panelCreated then return end
+    
+    print("S3 Client Carregado: v" .. S3_VERSION)
+    
+    -- Cria um painel de teste no canto superior esquerdo
+    local panel = uiCreatePanel(10, 10, 250, 120, "Painel S3")
+    uiSetPanelPosition(panel, "top-left")
+    
+    -- Título
+    local title = uiCreateLabel(panel, 10, 10, 100, 20, "S3 System")
+    
+    -- Status
+    local status = uiCreateLabel(panel, 10, 35, 100, 20, "Conectado")
+    uiSetLabel("Conectado", "Conectado")
+    
+    -- Botão de teste
+    local btn = uiCreateButton(panel, 10, 65, 80, 25, "Testar")
+    uiSetButtonCallback(btn, "onTestClick")
+    
+    panelCreated = true
+end
+
+function onTestClick()
+    print("Botão S3 foi clicado!")
+    uiSetText("Conectado", "Funcionando!")
+    
+    -- Envia um comando para o servidor (se o servidor tiver o script)
+    netSendCommand("S3_TEST")
+end
+
+function onCommandReceived(command, data)
+    if command == "S3_SERVER_RESPONSE" then
+        print("Resposta do servidor: " .. tostring(data.message))
+        uiSetText("Conectado", data.message)
+    end
+end

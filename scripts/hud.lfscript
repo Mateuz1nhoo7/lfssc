@@ -1,0 +1,34 @@
+-- S3 HUD v1.0.0
+-- Velocímetro e RPM simples
+
+local hudCreated = false
+
+function onGameStart()
+    if hudCreated then return end
+    
+    -- Cria o HUD no canto inferior direito
+    local panel = uiCreatePanel(0, 0, 150, 80, "HUD_S3")
+    uiSetPanelPosition(panel, "bottom-right")
+    
+    -- Velocidade
+    local speedLabel = uiCreateLabel(panel, 10, 10, 100, 25, "0 km/h")
+    uiSetLabel("Velocidade", "0 km/h")
+    
+    -- RPM
+    local rpmLabel = uiCreateLabel(panel, 10, 40, 100, 25, "0 RPM")
+    uiSetLabel("RPM", "0 RPM")
+    
+    hudCreated = true
+end
+
+function onFrame()
+    if not isPlayerConnected() then return end
+    
+    -- Converte para km/h (LFS usa unidades internas)
+    local speed = getPlayerSpeed(0) * 3.6
+    local rpm = getPlayerRPM(0)
+    
+    -- Atualiza os labels
+    uiSetText("Velocidade", string.format("%.0f km/h", speed))
+    uiSetText("RPM", string.format("%.0f RPM", rpm))
+end
