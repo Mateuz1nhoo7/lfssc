@@ -1,1 +1,23 @@
+-- UI S3 v1.0.0
+-- Painel principal
 
+local S3_VERSION = "1.0.0"
+
+function onGameStart()
+    print("S3 Client Carregado: v" .. S3_VERSION)
+    
+    -- Cria um painel de teste
+    local panel = uiCreatePanel(10, 10, 200, 100, "Painel S3")
+    uiSetPanelPosition(panel, "top-left")
+    
+    local label = uiCreateLabel(panel, 10, 10, 100, 20, "Olá S3!")
+    
+    -- Botão de teste
+    local btn = uiCreateButton(panel, 10, 40, 80, 25, "Testar")
+    uiSetButtonCallback(btn, "onTestClick")
+end
+
+function onTestClick()
+    print("Botão S3 foi clicado!")
+    uiSetLabel("Olá S3!", "Funcionando!")
+end
