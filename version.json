@@ -1,9 +1,0 @@
-{
-  "version": "1.0.0",
-  "build": 1,
-  "min_client_version": "0.6V",
-  "files": {
-    "ui_s3.lfscript": "B8DDCD8EA474863E72B2A950E66751304DB201DD31D6E3875393A0FF25CF050E",
-    "hud.lfscript": "3463E884B5DDD99ED6AFF01F289BA8AEADA93714BC672FB6D4E1348CD423C95B"
-  }
-}
