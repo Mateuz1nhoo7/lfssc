@@ -1,1 +1,9 @@
-
+{
+  "version": "1.0.0",
+  "build": 1,
+  "min_client_version": "0.6V",
+  "files": {
+    "ui_s3.lfscript": "a1b2c3d4...",
+    "hud.lfscript": "e5f6g7h8..."
+  }
+}
